@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f3ef">
-<meta name="description" content="有一則特別的邀約，正在等你回覆。">
-<title>有一則新邀約</title>
+<meta name="description" content="有人想找你一起吃飯，快來回覆這則揪團通知。">
+<title>吃飯揪團通知</title>
 <style>
 :root{--bg:#f5f3ef;--paper:#fff;--ink:#252525;--muted:#92949a;--line:#eceae6;--green:#d9f6d2;--green-line:#c7e9be;--blue:#526bd5;--blue-soft:#f0f2ff;--shadow:0 24px 70px #29231b14}
 *{box-sizing:border-box}
@@ -63,12 +63,12 @@ button:focus-visible{outline:3px solid #8ea0ff;outline-offset:3px}
 <main class="shell">
 <header class="topbar">
   <div class="avatar">AI<span class="online"></span></div>
-  <div class="identity"><strong>他的 AI 小幫手</strong><small>● 在線上 · 正在幫忙傳話</small></div>
-  <div class="top-tag">SPECIAL MESSAGE</div>
+  <div class="identity"><strong>吃飯揪團專員</strong><small>● 在線上 · 正在幫忙傳話</small></div>
+  <div class="top-tag">MEAL INVITATION</div>
 </header>
 <section class="chat" id="chat" aria-live="polite" aria-label="聊天訊息">
-  <div class="date-chip">今天 · 特別的一天</div>
-  <p class="intro">以下訊息由 AI 代為傳達，但邀約的心意是真的。</p>
+  <div class="date-chip">今天 · 吃飯揪團通知</div>
+  <p class="intro">以下訊息由 AI 代為傳達，揪團本人目前躲在後面。</p>
 </section>
 <footer class="reply-panel" id="replyPanel">
   <div class="panel-head"><span id="prompt">選擇你的回覆</span><span class="counter" id="counter">拒絕機會 0 / 3</span></div>
@@ -105,8 +105,8 @@ function lock(){busy=true;replies.querySelectorAll('button').forEach(b=>b.disabl
 function unlock(){busy=false}
 async function start(){
  await say('嗨！我是他的 AI 小幫手。',400);
- await say('先跟你說一件事：有人想約你吃飯，但本人有點害羞，所以委託我來問。',750);
- await say('那我就不賣關子了——\n你願意和他一起去吃飯嗎？',700);
+ await say('有人想找你吃飯，但他懶得自己開口，所以派我來了。',750);
+ await say('那我就不賣關子了——\n要不要一起去吃飯？',700);
  options([{label:'好啊！當然可以',style:'primary',run:accept},{label:'先不要啦',style:'soft',run:decline}],'你的回答是？');
 }
 async function accept(){
@@ -120,16 +120,16 @@ async function decline(){
  lock();refusals++;updateCounter();message('先不要啦','me');
  if(refusals===1){
    await say('收到……等等，這麼快就拒絕了嗎？我是不是還沒把他的誠意傳達清楚？',750);
-   await say('他是真的很想和你一起吃頓飯。第一次拒絕，我先當作你還在考慮！',700);
+   await say('他只是想找個飯友，不用有壓力啦！第一次拒絕，我先當作你還在考慮。',700);
    options([{label:'好啦，我答應',style:'primary',run:accept},{label:'我再想想',style:'soft',run:decline}],'要不要再給他一次機會？');
  }else if(refusals===2){
-   await say('第二次了！我感覺我的 AI 心臟受到一點打擊。',700);
-   await say('不過他還是想認真邀請你。吃飯不用有壓力，就當作一起聊聊天、放鬆一下，好不好？',850);
+   await say('第二次了！你知道現在外食有多孤單嗎？給個機會吧！',700);
+   await say('真的只是吃飯而已！不用盛裝、不用準備話題，坐下來一起吃就好。',850);
    options([{label:'好啦，約吃飯！',style:'primary',run:accept},{label:'還是先不要',style:'soft',run:decline}],'這次願意點頭嗎？');
  }else{
-   await say('第三次拒絕……我已經把你的堅持完整記錄下來了。',700);
-   await say('但在結束任務前，讓我替他再勇敢一次：\n「如果可以的話，我真的很希望能和你一起吃頓飯。」',900);
-   await say('這次我不再追問理由了，只把最後一個選項留給你。',650);
+   await say('第三次拒絕……本 AI 已經把你的堅持記錄在揪團黑名單（開玩笑的）。',700);
+   await say('好，這是本 AI 最後一次出勤。\n揪團本人表示：真的只是想找你一起吃飯啦！',900);
+   await say('不再多說了，最後一次確認：要不要一起吃飯？',650);
    options([{label:'好啦！我願意和你去',style:'primary',run:accept}],'最後的邀約');
  }
  unlock();
@@ -137,20 +137,20 @@ async function decline(){
 async function chooseDay(day){
  lock();chosenDay=day;message(day+'，我可以！','me');
  await say('收到！日期已經幫你記下來了。',550);
- await say('那麼，這次邀約正式成立！剩下的餐廳和時間，就留給你們一起決定。',750);
+ await say('那麼，太好了！任務成功！剩下就選餐廳、喬時間，準備開吃。',750);
  const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='mini';av.textContent='AI';
  const c=document.createElement('div');c.className='content';c.style.maxWidth='88%';
  const card=document.createElement('div');card.className='card';
- const k=document.createElement('div');k.className='card-kicker';k.textContent='INVITATION CONFIRMED';
- const h=document.createElement('div');h.className='card-title';h.textContent='一場值得期待的約會';
+ const k=document.createElement('div');k.className='card-kicker';k.textContent='MEAL PLAN CONFIRMED';
+ const h=document.createElement('div');h.className='card-title';h.textContent='飯友組隊成功！';
  const d=document.createElement('div');d.className='card-date';d.textContent=day;
- const p=document.createElement('div');p.className='card-copy';p.textContent='一起去吃飯吧。\n地點與時間，再一起慢慢討論。';
+ const p=document.createElement('div');p.className='card-copy';p.textContent='揪團成功！\n地點和時間，再一起討論。';
  const actions=document.createElement('div');actions.className='card-actions';
  const copy=document.createElement('button');copy.className='action';copy.textContent='複製約定內容';
  const restart=document.createElement('button');restart.className='action secondary';restart.textContent='重新開始';
  const toast=document.createElement('div');toast.className='toast';toast.setAttribute('aria-live','polite');
  copy.addEventListener('click',async()=>{
-  const text='約定成立！'+day+'一起去吃飯。\n地點與時間，再一起慢慢討論。';
+  const text='揪團成功！'+day+'一起去吃飯。\n地點與時間，再一起慢慢討論。';
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast.textContent='已複製，傳給他吧！';}
   catch(e){toast.textContent='複製未成功，可以直接截圖分享。'}
  });
