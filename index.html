@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 <script>
 (()=>{
  const chat=document.getElementById('chat'),replies=document.getElementById('replies'),prompt=document.getElementById('prompt');
- let chosenDay='',busy=false;
+ let chosenDay='',busy=false,refusalCount=0;
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  function scroll(){chat.scrollTop=chat.scrollHeight}
  function addMessage(text,who='ai',time='現在'){
@@ -97,13 +97,34 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
    await ai('他有件事想問你，但本人好像有點害羞，所以先派我來開場。',850);
    await ai('那我就直接問囉——\n你願意和他一起去吃飯嗎？',800);
    setReplies([
-     {label:'我願意！',primary:true,action:accept}
-   ],'回覆邀約');
+     {label:'好啊！',primary:true,action:accept},
+     {label:'不要啦',action:decline}
+   ],'請選擇你的回覆');
  }
  async function accept(){
    lock();addMessage('好啊！','me');await ai('收到！我先替他記下這個好消息。\n接下來只差挑一天了。',700);
    await ai('你哪一天比較方便？',500);
    setReplies(['星期二','星期三','星期六','星期日'].map(day=>({label:day,primary:true,action:()=>chooseDay(day)})),'選一個你方便的日期');
+   unlock();
+ }
+ async function decline(){
+   lock();
+   refusalCount++;
+   addMessage('不要啦','me');
+   if(refusalCount===1){
+     await ai('咦？這麼快就拒絕了嗎？他可是鼓起很大的勇氣才請我來問的耶。',750);
+     await ai('要不要再考慮一下？我先幫你把邀約保留著。',600);
+     setReplies([
+       {label:'好啦！我願意',primary:true,action:accept},
+       {label:'我還是不要',action:decline}
+     ],'再給他一次機會？');
+   }else{
+     await ai('好吧，看來一般的邀約方式不管用……',650);
+     await ai('那我只好使出最後的撒嬌攻勢：拜託啦，陪他吃頓飯嘛！',800);
+     setReplies([
+       {label:'好啦好啦！我答應',primary:true,action:accept}
+     ],'最後一次回覆機會');
+   }
    unlock();
  }
  async function chooseDay(day){
