@@ -97,32 +97,14 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
    await ai('他有件事想問你，但本人好像有點害羞，所以先派我來開場。',850);
    await ai('那我就直接問囉——\n你願意和他一起去吃飯嗎？',800);
    setReplies([
-     {label:'好啊！',primary:true,action:accept},
-     {label:'讓我想一下',action:think},
-     {label:'不要啦',action:decline}
-   ]);
+     {label:'我願意！',primary:true,action:accept}
+   ],'回覆邀約');
  }
  async function accept(){
    lock();addMessage('好啊！','me');await ai('收到！我先替他記下這個好消息。\n接下來只差挑一天了。',700);
    await ai('你哪一天比較方便？',500);
    setReplies(['星期二','星期三','星期六','星期日'].map(day=>({label:day,primary:true,action:()=>chooseDay(day)})),'選一個你方便的日期');
    unlock();
- }
- async function think(){
-   lock();addMessage('讓我想一下','me');await ai('當然可以，我不會催你。',500);
-   await ai('只是偷偷透露：他應該已經在期待了。',650);
-   setReplies([
-     {label:'好啦，答應你！',primary:true,action:accept},
-     {label:'我還要想想',action:async()=>{lock();addMessage('我還要想想','me');await ai('沒問題，我把決定權交還給你。想好了再回覆就好。',600);setReplies([{label:'好啦！一起吃飯',primary:true,action:accept},{label:'先不要',action:decline}]);unlock();}}
-   ]);unlock();
- }
- async function decline(){
-   lock();addMessage('不要啦','me');await ai('收到，我會好好轉達，不會逼你。',550);
-   await ai('不過……如果你只是開玩笑，這裡還有一次反悔的機會。',700);
-   setReplies([
-     {label:'開玩笑的！好啊',primary:true,action:accept},
-     {label:'我確定了',action:async()=>{lock();addMessage('我確定了','me');await ai('了解，謝謝你認真回覆。希望你今天也有個好心情。',650);setReplies([{label:'重新開始',action:restart}]);unlock();}}
-   ]);unlock();
  }
  async function chooseDay(day){
    lock();chosenDay=day;addMessage(day+'！','me');await ai('好，我幫你們記下來了。',550);
