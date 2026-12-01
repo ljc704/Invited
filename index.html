@@ -2,152 +2,164 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ec">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ef">
+<meta name="description" content="有一則特別的邀約，正在等你回覆。">
 <title>有一則新邀約</title>
 <style>
-:root{--bg:#f4f1ec;--panel:#fff;--ink:#202124;--muted:#8b9098;--line:#e8e8e8;--blue:#d9fdd3;--blue-strong:#a9e89f;--ai:#fff;--accent:#5576d9}
+:root{--bg:#f5f3ef;--paper:#fff;--ink:#252525;--muted:#92949a;--line:#eceae6;--green:#d9f6d2;--green-line:#c7e9be;--blue:#526bd5;--blue-soft:#f0f2ff;--shadow:0 24px 70px #29231b14}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:22px 12px}
+body{margin:0;min-height:100svh;background:radial-gradient(circle at 12% 10%,#fff 0,transparent 32%),var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",sans-serif;display:grid;place-items:center;padding:24px}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.app{width:min(100%,460px);height:min(820px,calc(100vh - 44px));min-height:620px;background:var(--panel);border:1px solid #e4e1dc;border-radius:26px;box-shadow:0 15px 50px #29231b16;display:flex;flex-direction:column;overflow:hidden}
-.header{height:76px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 17px;gap:12px;background:#fff}
-.back{font-size:23px;color:#60656d}
-.avatar{width:43px;height:43px;border-radius:50%;background:#202124;display:grid;place-items:center;color:white;font-size:18px;position:relative}
-.avatar:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#39c66d;border:2px solid white;right:0;bottom:0}
-.headtext{flex:1;min-width:0}
-.name{font-size:15px;font-weight:800}
-.status{font-size:11px;color:#31a765;margin-top:3px}
-.more{font-size:22px;color:#777}
-.chat{flex:1;overflow-y:auto;padding:18px 14px 20px;background:#f8f8f7;scroll-behavior:smooth}
-.dayline{text-align:center;font-size:11px;color:#9a9da3;margin:0 0 20px}
-.message{display:flex;align-items:flex-end;gap:7px;margin:0 0 13px;animation:pop .22s ease-out}
+button:focus-visible{outline:3px solid #8ea0ff;outline-offset:3px}
+.shell{width:min(100%,470px);height:min(850px,calc(100svh - 48px));min-height:620px;background:var(--paper);border:1px solid #e9e6e0;border-radius:30px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.topbar{height:82px;flex:none;padding:0 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:#ffffffed}
+.avatar{width:45px;height:45px;border-radius:16px;background:#252525;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:850;letter-spacing:-.5px;position:relative;box-shadow:0 4px 10px #00000016}
+.online{position:absolute;width:11px;height:11px;border:2px solid white;border-radius:50%;background:#53c77b;right:-2px;bottom:-2px}
+.identity{flex:1;min-width:0}.identity strong{display:block;font-size:14px;letter-spacing:.2px}.identity small{display:block;color:#6ba77a;font-size:11px;margin-top:4px}
+.top-tag{font-size:10px;font-weight:750;color:#777;background:#f5f4f1;padding:7px 10px;border-radius:20px}
+.chat{flex:1;min-height:0;overflow-y:auto;padding:22px 17px 24px;background:linear-gradient(180deg,#fbfaf8,#f8f7f5);scroll-behavior:smooth}
+.date-chip{width:max-content;margin:0 auto 22px;background:#eeece8;color:#92908a;padding:6px 11px;border-radius:20px;font-size:10px;letter-spacing:.5px}
+.intro{margin:0 auto 20px;text-align:center;max-width:300px;color:#a1a09b;font-size:10px;line-height:1.6}
+.message{display:flex;align-items:flex-end;gap:8px;margin:0 0 15px;animation:appear .25s ease both}
 .message.me{justify-content:flex-end}
-.mini-avatar{width:25px;height:25px;border-radius:50%;background:#202124;color:white;display:grid;place-items:center;font-size:11px;flex-shrink:0}
-.bubble{max-width:78%;padding:11px 13px;border-radius:17px;background:#fff;border:1px solid #ededed;font-size:14px;line-height:1.65;box-shadow:0 1px 2px #00000008;white-space:pre-line;overflow-wrap:anywhere}
-.me .bubble{background:var(--blue);border-color:#c9edc2;border-bottom-right-radius:5px}
+.mini{width:27px;height:27px;flex:none;border-radius:10px;background:#272727;color:white;display:grid;place-items:center;font-size:9px;font-weight:800}
+.content{max-width:79%;min-width:0}
+.bubble{padding:12px 14px;border-radius:18px;background:#fff;border:1px solid #eeece8;box-shadow:0 3px 10px #24211d08;font-size:13px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
 .message:not(.me) .bubble{border-bottom-left-radius:5px}
-.time{font-size:9px;color:#a5a8ad;align-self:flex-end;margin:0 2px 2px}
-.typing{display:flex;gap:4px;align-items:center;width:52px;padding:13px 14px;background:#fff;border:1px solid #ededed;border-radius:17px;margin:0 0 14px 32px}
-.typing i{width:5px;height:5px;background:#a4a8ad;border-radius:50%;animation:dot 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
-@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.reply-area{flex-shrink:0;border-top:1px solid var(--line);background:#fff;padding:12px 13px calc(12px + env(safe-area-inset-bottom))}
-.prompt{font-size:11px;color:#969ba3;margin:0 0 9px 2px}
+.me .bubble{background:var(--green);border-color:var(--green-line);border-bottom-right-radius:5px}
+.stamp{font-size:9px;color:#aaa9a4;margin:5px 3px 0}
+.me .stamp{text-align:right}
+.typing{display:flex;gap:4px;align-items:center;width:56px;padding:14px 15px;background:#fff;border:1px solid #eeece8;border-radius:17px;margin:0 0 15px 35px}
+.typing span{width:5px;height:5px;background:#aaa;border-radius:50%;animation:bounce 1s infinite}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.reply-panel{flex:none;padding:13px 17px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel-head span:first-child{font-size:10px;color:#999}.counter{font-size:10px;font-weight:750;color:#9b9a96}
+.progress{height:3px;background:#f0efec;border-radius:10px;overflow:hidden;margin:-3px 0 12px}
+.progress i{display:block;height:100%;width:0;background:#d49a70;border-radius:10px;transition:width .3s}
 .replies{display:flex;flex-wrap:wrap;gap:8px}
-.reply{border:1px solid #dce2f3;background:#f5f7ff;color:#3855a4;border-radius:20px;padding:9px 14px;font-size:13px;font-weight:700;transition:.15s}
-.reply:active{transform:scale(.97);background:#e9edff}
-.reply.primary{background:#e8f8e5;border-color:#c5e9be;color:#286c2b}
+.reply{border:1px solid #e4e4e8;background:#fff;color:#4b4c54;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:750;transition:transform .15s,background .15s,border-color .15s}
+.reply:active{transform:scale(.97)}
+.reply.primary{background:#252525;border-color:#252525;color:white}
+.reply.soft{background:var(--blue-soft);border-color:#dfe3ff;color:#4659b2}
 .reply:disabled{opacity:.45;cursor:default}
-.notice{text-align:center;font-size:11px;color:#a1a4a9;padding:5px 0 2px}
-.final-card{background:#fff;border:1px dashed #c9c4b9;border-radius:14px;padding:13px 14px;margin-top:5px}
-.final-title{font-weight:800;font-size:15px;margin-bottom:7px}
-.final-day{font-size:21px;font-weight:900;color:#4268cb;margin:4px 0 8px}
-.copy{border:0;background:#202124;color:white;border-radius:20px;padding:10px 15px;font-size:12px;font-weight:700;margin-top:10px}
-@media(max-width:500px){body{padding:0;background:#fff}.app{width:100%;height:100dvh;min-height:560px;border:0;border-radius:0;box-shadow:none}.header{padding-top:env(safe-area-inset-top);height:calc(70px + env(safe-area-inset-top))}.chat{padding-top:17px}}
+.footnote{text-align:center;font-size:9px;color:#b0aea8;margin:11px 0 0}
+.card{border:1px solid #e9e6df;border-radius:17px;background:#fff;padding:15px;margin-top:2px;box-shadow:0 5px 18px #24211d08}
+.card-kicker{font-size:9px;letter-spacing:1.5px;color:#a09b91;font-weight:800}
+.card-title{font-size:16px;font-weight:900;margin:7px 0 3px}
+.card-date{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--blue);margin:9px 0}
+.card-copy{font-size:11px;line-height:1.7;color:#777}
+.card-actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.action{border:0;border-radius:12px;padding:10px 12px;font-size:11px;font-weight:800;background:#252525;color:white}
+.action.secondary{background:#f2f1ee;color:#56534e}
+.toast{font-size:10px;color:#579567;margin-top:9px;min-height:14px}
+@media(max-width:540px){body{padding:0;background:#fff}.shell{width:100%;height:100svh;min-height:560px;border:0;border-radius:0;box-shadow:none}.topbar{height:calc(72px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}.chat{padding-top:18px}.reply-panel{padding-bottom:calc(13px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<main class="app">
-  <header class="header">
-    <div class="back">‹</div>
-    <div class="avatar">AI</div>
-    <div class="headtext"><div class="name">他的 AI 小幫手</div><div class="status">● 在線上，正在幫忙傳話</div></div>
-    <div class="more">⋯</div>
-  </header>
-  <section class="chat" id="chat" aria-live="polite">
-    <div class="dayline">今天 · 一則特別的訊息</div>
-  </section>
-  <footer class="reply-area" id="replyArea">
-    <div class="prompt" id="prompt">請選擇你的回覆</div>
-    <div class="replies" id="replies"></div>
-    <div class="notice">這位 AI 只是傳話的，真正想邀約的人另有其人。</div>
-  </footer>
+<main class="shell">
+<header class="topbar">
+  <div class="avatar">AI<span class="online"></span></div>
+  <div class="identity"><strong>他的 AI 小幫手</strong><small>● 在線上 · 正在幫忙傳話</small></div>
+  <div class="top-tag">SPECIAL MESSAGE</div>
+</header>
+<section class="chat" id="chat" aria-live="polite" aria-label="聊天訊息">
+  <div class="date-chip">今天 · 特別的一天</div>
+  <p class="intro">以下訊息由 AI 代為傳達，但邀約的心意是真的。</p>
+</section>
+<footer class="reply-panel" id="replyPanel">
+  <div class="panel-head"><span id="prompt">選擇你的回覆</span><span class="counter" id="counter">拒絕機會 0 / 3</span></div>
+  <div class="progress"><i id="progress"></i></div>
+  <div class="replies" id="replies"></div>
+  <p class="footnote">放心回覆吧，這段對話只為了替他鼓起勇氣。</p>
+</footer>
 </main>
 <script>
-(()=>{
- const chat=document.getElementById('chat'),replies=document.getElementById('replies'),prompt=document.getElementById('prompt');
- let chosenDay='',busy=false,refusalCount=0;
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- function scroll(){chat.scrollTop=chat.scrollHeight}
- function addMessage(text,who='ai',time='現在'){
-   const row=document.createElement('div');row.className='message'+(who==='me'?' me':'');
-   if(who==='ai'){const av=document.createElement('div');av.className='mini-avatar';av.textContent='AI';row.appendChild(av)}
-   const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.appendChild(bubble);
-   const stamp=document.createElement('span');stamp.className='time';stamp.textContent=time;row.appendChild(stamp);
-   chat.appendChild(row);scroll();return row;
+(function(){
+const chat=document.getElementById('chat'),replies=document.getElementById('replies'),prompt=document.getElementById('prompt'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
+let refusals=0,chosenDay='',busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function scroll(){chat.scrollTop=chat.scrollHeight}
+function message(text,who){
+ const row=document.createElement('div');row.className='message '+(who==='me'?'me':'');
+ if(who!=='me'){const av=document.createElement('div');av.className='mini';av.textContent='AI';row.appendChild(av)}
+ const c=document.createElement('div');c.className='content';
+ const b=document.createElement('div');b.className='bubble';b.textContent=text;c.appendChild(b);
+ const stamp=document.createElement('div');stamp.className='stamp';stamp.textContent='現在';c.appendChild(stamp);row.appendChild(c);chat.appendChild(row);scroll();return row;
+}
+async function say(text,delay){
+ const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';chat.appendChild(t);scroll();
+ await wait(delay||650);t.remove();message(text,'ai');
+}
+function updateCounter(){
+ counter.textContent='拒絕機會 '+refusals+' / 3';progress.style.width=(refusals/3*100)+'%';
+}
+function options(items,label){
+ prompt.textContent=label||'選擇你的回覆';replies.innerHTML='';
+ items.forEach(item=>{const b=document.createElement('button');b.className='reply '+(item.style||'');b.textContent=item.label;b.addEventListener('click',()=>{if(!busy)item.run()});replies.appendChild(b)});
+}
+function lock(){busy=true;replies.querySelectorAll('button').forEach(b=>b.disabled=true)}
+function unlock(){busy=false}
+async function start(){
+ await say('嗨！我是他的 AI 小幫手。',400);
+ await say('先跟你說一件事：有人想約你吃飯，但本人有點害羞，所以委託我來問。',750);
+ await say('那我就不賣關子了——\n你願意和他一起去吃飯嗎？',700);
+ options([{label:'好啊！當然可以',style:'primary',run:accept},{label:'先不要啦',style:'soft',run:decline}],'你的回答是？');
+}
+async function accept(){
+ lock();message('好啊！當然可以','me');
+ await say('太好了！我就知道這個好消息值得期待。',600);
+ await say('接下來只要挑一天，我就幫你們把邀約記下來。',650);
+ options(['星期二','星期三','星期六','星期日'].map(d=>({label:d,style:'soft',run:()=>chooseDay(d)})),'哪一天比較方便？');
+ unlock();
+}
+async function decline(){
+ lock();refusals++;updateCounter();message('先不要啦','me');
+ if(refusals===1){
+   await say('收到……等等，這麼快就拒絕了嗎？我是不是還沒把他的誠意傳達清楚？',750);
+   await say('他是真的很想和你一起吃頓飯。第一次拒絕，我先當作你還在考慮！',700);
+   options([{label:'好啦，我答應',style:'primary',run:accept},{label:'我再想想',style:'soft',run:decline}],'要不要再給他一次機會？');
+ }else if(refusals===2){
+   await say('第二次了！我感覺我的 AI 心臟受到一點打擊。',700);
+   await say('不過他還是想認真邀請你。吃飯不用有壓力，就當作一起聊聊天、放鬆一下，好不好？',850);
+   options([{label:'好啦，約吃飯！',style:'primary',run:accept},{label:'還是先不要',style:'soft',run:decline}],'這次願意點頭嗎？');
+ }else{
+   await say('第三次拒絕……我已經把你的堅持完整記錄下來了。',700);
+   await say('但在結束任務前，讓我替他再勇敢一次：\n「如果可以的話，我真的很希望能和你一起吃頓飯。」',900);
+   await say('這次我不再追問理由了，只把最後一個選項留給你。',650);
+   options([{label:'好啦！我願意和你去',style:'primary',run:accept}],'最後的邀約');
  }
- async function ai(text,delay=650){
-   const typing=document.createElement('div');typing.className='typing';typing.innerHTML='<i></i><i></i><i></i>';chat.appendChild(typing);scroll();
-   await wait(delay);typing.remove();addMessage(text,'ai');
- }
- function setReplies(items,label='請選擇你的回覆'){
-   prompt.textContent=label;replies.innerHTML='';
-   items.forEach(item=>{
-     const b=document.createElement('button');b.className='reply'+(item.primary?' primary':'');b.textContent=item.label;
-     b.addEventListener('click',()=>{if(!busy){item.action();}});replies.appendChild(b);
-   });
- }
- function lock(){busy=true;replies.querySelectorAll('button').forEach(b=>b.disabled=true)}
- function unlock(){busy=false}
- async function start(){
-   await ai('嗨！我是他的 AI 小幫手。',450);
-   await ai('他有件事想問你，但本人好像有點害羞，所以先派我來開場。',850);
-   await ai('那我就直接問囉——\n你願意和他一起去吃飯嗎？',800);
-   setReplies([
-     {label:'好啊！',primary:true,action:accept},
-     {label:'不要啦',action:decline}
-   ],'請選擇你的回覆');
- }
- async function accept(){
-   lock();addMessage('好啊！','me');await ai('收到！我先替他記下這個好消息。\n接下來只差挑一天了。',700);
-   await ai('你哪一天比較方便？',500);
-   setReplies(['星期二','星期三','星期六','星期日'].map(day=>({label:day,primary:true,action:()=>chooseDay(day)})),'選一個你方便的日期');
-   unlock();
- }
- async function decline(){
-   lock();
-   refusalCount++;
-   addMessage('不要啦','me');
-   if(refusalCount===1){
-     await ai('咦？這麼快就拒絕了嗎？他可是鼓起很大的勇氣才請我來問的耶。',750);
-     await ai('要不要再考慮一下？我先幫你把邀約保留著。',600);
-     setReplies([
-       {label:'好啦！我願意',primary:true,action:accept},
-       {label:'我還是不要',action:decline}
-     ],'再給他一次機會？');
-   }else{
-     await ai('好吧，看來一般的邀約方式不管用……',650);
-     await ai('那我只好使出最後的撒嬌攻勢：拜託啦，陪他吃頓飯嘛！',800);
-     setReplies([
-       {label:'好啦好啦！我答應',primary:true,action:accept}
-     ],'最後一次回覆機會');
-   }
-   unlock();
- }
- async function chooseDay(day){
-   lock();chosenDay=day;addMessage(day+'！','me');await ai('好，我幫你們記下來了。',550);
-   await ai('那我就正式宣布——這次邀約成功！',700);
-   const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='mini-avatar';av.textContent='AI';
-   const wrap=document.createElement('div');wrap.className='bubble';wrap.style.maxWidth='85%';
-   const card=document.createElement('div');card.className='final-card';
-   const title=document.createElement('div');title.className='final-title';title.textContent='🍽️ 約會（吃飯）確認';
-   const date=document.createElement('div');date.className='final-day';date.textContent=day;
-   const detail=document.createElement('div');detail.textContent='一起去吃飯！地點和時間可以再慢慢討論。';
-   const copy=document.createElement('button');copy.className='copy';copy.textContent='複製邀約訊息';
-   copy.addEventListener('click',async()=>{
-     const msg='好啊！那就約'+chosenDay+'一起去吃飯。\n地點和時間再一起討論！';
-     try{await navigator.clipboard.writeText(msg);copy.textContent='已複製，可以傳給他了！';}
-     catch(e){copy.textContent='複製功能不可用，請截圖分享';}
-   });
-   card.append(title,date,detail,copy);wrap.appendChild(card);row.append(av,wrap);chat.appendChild(row);scroll();
-   setReplies([{label:'重新開始聊天',action:restart}],'這段對話可以截圖留念');
-   unlock();
- }
- function restart(){chat.innerHTML='<div class="dayline">今天 · 一則特別的訊息</div>';chosenDay='';replies.innerHTML='';start()}
- start();
+ unlock();
+}
+async function chooseDay(day){
+ lock();chosenDay=day;message(day+'，我可以！','me');
+ await say('收到！日期已經幫你記下來了。',550);
+ await say('那麼，這次邀約正式成立！剩下的餐廳和時間，就留給你們一起決定。',750);
+ const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='mini';av.textContent='AI';
+ const c=document.createElement('div');c.className='content';c.style.maxWidth='88%';
+ const card=document.createElement('div');card.className='card';
+ const k=document.createElement('div');k.className='card-kicker';k.textContent='INVITATION CONFIRMED';
+ const h=document.createElement('div');h.className='card-title';h.textContent='一場值得期待的約會';
+ const d=document.createElement('div');d.className='card-date';d.textContent=day;
+ const p=document.createElement('div');p.className='card-copy';p.textContent='一起去吃飯吧。\n地點與時間，再一起慢慢討論。';
+ const actions=document.createElement('div');actions.className='card-actions';
+ const copy=document.createElement('button');copy.className='action';copy.textContent='複製約定內容';
+ const restart=document.createElement('button');restart.className='action secondary';restart.textContent='重新開始';
+ const toast=document.createElement('div');toast.className='toast';toast.setAttribute('aria-live','polite');
+ copy.addEventListener('click',async()=>{
+  const text='約定成立！'+day+'一起去吃飯。\n地點與時間，再一起慢慢討論。';
+  try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast.textContent='已複製，傳給他吧！';}
+  catch(e){toast.textContent='複製未成功，可以直接截圖分享。'}
+ });
+ restart.addEventListener('click',()=>{refusals=0;chosenDay='';busy=false;chat.innerHTML='<div class="date-chip">今天 · 特別的一天</div><p class="intro">以下訊息由 AI 代為傳達，但邀約的心意是真的。</p>';updateCounter();start()});
+ actions.append(copy,restart);card.append(k,h,d,p,actions,toast);c.appendChild(card);row.append(av,c);chat.appendChild(row);scroll();
+ options([{label:'重新聊一次',style:'soft',run:()=>restart.click()}],'把這份邀約好好收藏');
+ unlock();
+}
+updateCounter();start();
 })();
 </script>
 </body>
