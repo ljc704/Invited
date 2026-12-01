@@ -80,7 +80,7 @@ button:focus-visible{outline:3px solid #8ea0ff;outline-offset:3px}
 <script>
 (function(){
 const chat=document.getElementById('chat'),replies=document.getElementById('replies'),prompt=document.getElementById('prompt'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
-let refusals=0,chosenDay='',busy=false;
+let refusals=0,chosenDay='',chosenMeal='',busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function scroll(){chat.scrollTop=chat.scrollHeight}
 function message(text,who){
@@ -113,7 +113,7 @@ async function accept(){
  lock();message('好啊！當然可以','me');
  await say('太好了！我就知道這個好消息值得期待。',600);
  await say('接下來只要挑一天，我就幫你們把邀約記下來。',650);
- options(['星期二','星期三','星期六','星期日'].map(d=>({label:d,style:'soft',run:()=>chooseDay(d)})),'哪一天比較方便？');
+ options(['星期一','星期二','星期三','星期四','星期五','星期六','星期日'].map(d=>({label:d,style:'soft',run:()=>chooseDay(d)})),'星期一到星期日，哪一天方便？');
  unlock();
 }
 async function decline(){
@@ -136,25 +136,31 @@ async function decline(){
 }
 async function chooseDay(day){
  lock();chosenDay=day;message(day+'，我可以！','me');
- await say('收到！日期已經幫你記下來了。',550);
- await say('那麼，太好了！任務成功！剩下就選餐廳、喬時間，準備開吃。',750);
+ await say('好，日期先訂這天！那你比較想吃午餐還是晚餐？',650);
+ options([{label:'午餐',style:'soft',run:()=>chooseMeal('午餐')},{label:'晚餐',style:'soft',run:()=>chooseMeal('晚餐')}],'想約哪個時段？');
+ unlock();
+}
+async function chooseMeal(meal){
+ lock();chosenMeal=meal;message(meal+'！','me');
+ await say('收到！我幫你整理好這次的吃飯邀約。',600);
+ await say('太好了！任務成功！剩下就選餐廳、喬確切時間，準備開吃。',700);
  const row=document.createElement('div');row.className='message';const av=document.createElement('div');av.className='mini';av.textContent='AI';
  const c=document.createElement('div');c.className='content';c.style.maxWidth='88%';
  const card=document.createElement('div');card.className='card';
  const k=document.createElement('div');k.className='card-kicker';k.textContent='MEAL PLAN CONFIRMED';
  const h=document.createElement('div');h.className='card-title';h.textContent='飯友組隊成功！';
- const d=document.createElement('div');d.className='card-date';d.textContent=day;
- const p=document.createElement('div');p.className='card-copy';p.textContent='揪團成功！\n地點和時間，再一起討論。';
+ const d=document.createElement('div');d.className='card-date';d.textContent=chosenDay+' · '+chosenMeal;
+ const p=document.createElement('div');p.className='card-copy';p.textContent='日期和時段都選好了！\n餐廳與確切時間，再一起討論。';
  const actions=document.createElement('div');actions.className='card-actions';
  const copy=document.createElement('button');copy.className='action';copy.textContent='複製約定內容';
  const restart=document.createElement('button');restart.className='action secondary';restart.textContent='重新開始';
  const toast=document.createElement('div');toast.className='toast';toast.setAttribute('aria-live','polite');
  copy.addEventListener('click',async()=>{
-  const text='揪團成功！'+day+'一起去吃飯。\n地點與時間，再一起慢慢討論。';
+  const text='飯友組隊成功！'+chosenDay+' '+chosenMeal+'一起去吃飯。\n餐廳與確切時間，再一起討論。';
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast.textContent='已複製，傳給他吧！';}
   catch(e){toast.textContent='複製未成功，可以直接截圖分享。'}
  });
- restart.addEventListener('click',()=>{refusals=0;chosenDay='';busy=false;chat.innerHTML='<div class="date-chip">今天 · 特別的一天</div><p class="intro">以下訊息由 AI 代為傳達，但邀約的心意是真的。</p>';updateCounter();start()});
+ restart.addEventListener('click',()=>{refusals=0;chosenDay='';chosenMeal='';busy=false;chat.innerHTML='<div class="date-chip">今天 · 吃飯揪團通知</div><p class="intro">以下訊息由 AI 代為傳達，揪團本人目前躲在後面。</p>';updateCounter();start()});
  actions.append(copy,restart);card.append(k,h,d,p,actions,toast);c.appendChild(card);row.append(av,c);chat.appendChild(row);scroll();
  options([{label:'重新聊一次',style:'soft',run:()=>restart.click()}],'把這份邀約好好收藏');
  unlock();
